@@ -48,6 +48,7 @@ func Init() {
 	})
 
 	messagehandling.RegisterHandler(messagehandling.CreateTTSHandler())
+	messagehandling.RegisterHandler(messagehandling.CreatePrintHandler())
 }
 
 var IgnoredChatters []string = []string{"physickdev", "personthemanhumane"}

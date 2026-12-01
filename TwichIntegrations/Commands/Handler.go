@@ -41,7 +41,4 @@ func commandAction(msg models.APIChatMessage) {
 func commandCondition(msg models.APIChatMessage) bool {
 	var message = msg.Payload.Event.Message.Text
 	return len(message) != 0 && message[0] == '!'
-	// fmt.Printf("Checking message %s\n", message)
-	// var _, contains = getComand(separateCommandFromMessage(msg))
-	// return contains
 }

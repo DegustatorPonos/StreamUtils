@@ -15,7 +15,7 @@ const TwichWS_URI string = "wss://eventsub.wss.twitch.tv/ws"
 const Origin string = "http://localhost"
 
 // If set to true shows connection/auth JSONS
-const ShowMessages bool = true
+const ShowMessages bool = false
 
 // If set to true shows JSONs from event API
 const ShowAPIResp bool = false
@@ -55,7 +55,7 @@ func ConnectionRoutine(ws *websocket.Conn) {
 			continue
 		}
 		buf = buf[:i]
-		fmt.Println(string(buf));
+		// fmt.Println(string(buf));
 		var MsgType = GetMessageType(buf)
 		// fmt.Printf("Msg type: %v\n", MsgType)
 		switch MsgType {

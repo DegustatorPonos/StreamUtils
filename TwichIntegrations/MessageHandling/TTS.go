@@ -4,7 +4,8 @@ import (
 	chatters "StreamTTS/Chatters"
 	envvariables "StreamTTS/EnvVariables"
 	models "StreamTTS/Models"
-	"fmt"
+	// "fmt"
+	"strings"
 )
 
 func CreateTTSHandler() *Handler {
@@ -15,8 +16,9 @@ func CreateTTSHandler() *Handler {
 	}
 }
 
-func ttsCondition(_ models.APIChatMessage) bool {
-	return envvariables.Config.EnableTTS
+func ttsCondition(msg models.APIChatMessage) bool {
+	return envvariables.Config.EnableTTS &&
+		strings.HasPrefix(msg.Payload.Event.Message.Text, "!")
 }
 
 func ttsAction(msg models.APIChatMessage) {
@@ -28,6 +30,6 @@ func ttsAction(msg models.APIChatMessage) {
 		chatters.RegisterChatter(name, envvariables.Enviroment.MainDB)
 		UserID = chatters.GetChatterID(name, envvariables.Enviroment.MainDB)
 	}
-	fmt.Printf("%d %v: %v\n", UserID, name, message)
+	// fmt.Printf("%d %v: %v\n", UserID, name, message)
 	go SayMsg(UserID, message)
 }

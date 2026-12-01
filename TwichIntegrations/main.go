@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
+	"os/exec"
+	"runtime"
 
 	chatters "StreamTTS/Chatters"
 	commands "StreamTTS/Commands"
@@ -12,6 +15,20 @@ import (
 	randomchatters "StreamTTS/RandomChatters"
 	twichcomm "StreamTTS/TwichComm"
 )
+
+func Clear() {
+	var cmd *exec.Cmd
+	if runtime.GOOS == "windows" {
+		cmd = exec.Command("cmd", "/c", "cls")
+	} else {
+		cmd = exec.Command("clear")
+	}
+
+	cmd.Stdout = os.Stdout
+	if err := cmd.Run(); err != nil {
+		log.Println("Failed to clear terminal:", err)
+	}
+}
 
 var TerminationChan = make(chan interface{}, 1)
 
@@ -63,6 +80,8 @@ func main() {
 		return
 	}
 	RegisterSubscriptions(SessionInfo)
+
+	Clear()
 
 	<- TerminationChan
 }
